@@ -129,7 +129,7 @@
 
 <div class="countdown-bar">
  <div class="countdown-dot"></div>
- Enrollment window closing — <span id="countdown" style="font-weight:800; margin-left:4px;">3d 23:59:57</span> remaining
+ Only a few spots left — eligibility check closing — <span id="countdown" style="font-weight:800; margin-left:4px;">0d 03:59:57</span> remaining
 </div>
 
 <header class="header">
@@ -307,7 +307,7 @@
 </div>
 
 <script>
- const SHEET_URL = "https://script.google.com/macros/s/AKfycbyEd0RVpDr31RveI6TGobCn0cxHEf7j0KXGJ73TNwNA60bMmOeuUBib_Ek4rShjbTI/exec";
+ const SHEET_URL = "https://script.google.com/macros/s/AKfycbwOMHXFqEfonponDVd3Cf7UQ-v3yNlweJ3fUzWPs9CtHPQwDHLILtBY17_wsbJqhpQ/exec";
  const answers = { coverage: '', whoAffected: '', ageRange: '', coverageAmount: '' };
  const questionOrder = ['q1','q2','q3','q4','q5'];
  const answerKeys = ['coverage','whoAffected','ageRange','coverageAmount'];
@@ -356,7 +356,7 @@
  }
 
  // Countdown timer
- const end = new Date().getTime() + (4 * 24 * 60 * 60 * 1000);
+ const end = new Date().getTime() + (4 * 60 * 60 * 1000);
  setInterval(() => {
  const now = new Date().getTime();
  const diff = end - now;
@@ -365,7 +365,7 @@
  const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
  const m = Math.floor((diff % (1000*60*60)) / (1000*60));
  const s = Math.floor((diff % (1000*60)) / 1000);
- document.getElementById('countdown').textContent = d + 'd ' + String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+ document.getElementById("countdown").textContent = String(h).padStart(2,"0") + ":" + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0") + " remaining";
  }, 1000);
 </script>
 
