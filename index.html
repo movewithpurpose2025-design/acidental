@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shield Direct — Free Accidental Death Coverage Check</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+--green: #1a5c3a;
+--green-light: #2e7d52;
+--green-pale: #e8f5ee;
+--red: #c0392b;
+--dark: #1a1a1a;
+--gray: #6b7280;
+--light-gray: #f3f4f6;
+--border: #e5e7eb;
+--white: #ffffff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--dark); min-height: 100vh; }
+
+/* TOP BAR */
+.top-bar {
+background: var(–dark);
+color: var(–white);
+text-align: center;
+padding: 10px 16px;
+font-size: 13px;
+font-weight: 500;
+letter-spacing: 0.2px;
+}
+.top-bar span { color: #f59e0b; margin-right: 6px; }
+
+/* HEADER */
+.header {
+background: var(–white);
+border-bottom: 1px solid var(–border);
+padding: 16px 32px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+position: sticky;
+top: 0;
+z-index: 100;
+}
+.logo-wrap { display: flex; align-items: center; gap: 10px; }
+.logo-icon { font-size: 22px; }
+.logo { font-family: ‘Merriweather’, serif; font-size: 20px; color: var(–dark); font-weight: 700; }
+.header-right { text-align: right; }
+.header-right .tagline { font-size: 12px; color: var(–gray); }
+
+/* HERO */
+.hero {
+max-width: 780px;
+margin: 0 auto;
+padding: 64px 24px 48px;
+text-align: left;
+}
+.hero-tag {
+display: inline-block;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–green);
+margin-bottom: 20px;
+}
+.hero h1 {
+font-family: ‘Merriweather’, serif;
+font-size: clamp(32px, 5vw, 52px);
+line-height: 1.2;
+margin-bottom: 20px;
+color: var(–dark);
+}
+.hero h1 em { font-style: italic; color: var(–green); }
+.hero p {
+font-size: 17px;
+color: var(–gray);
+line-height: 1.75;
+margin-bottom: 32px;
+max-width: 580px;
+}
+.hero-cta {
+background: var(–green);
+color: var(–white);
+border: none;
+padding: 18px 36px;
+font-size: 16px;
+font-weight: 600;
+border-radius: 6px;
+cursor: pointer;
+transition: all 0.2s ease;
+font-family: ‘Inter’, sans-serif;
+display: inline-block;
+}
+.hero-cta:hover { background: var(–green-light); transform: translateY(-1px); }
+
+.checklist { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.checklist li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(–dark); }
+.checklist li::before { content: “✓”; color: var(–green); font-weight: 700; font-size: 16px; }
+
+/* TRUST BADGES */
+.trust-badges {
+background: var(–light-gray);
+border-top: 1px solid var(–border);
+border-bottom: 1px solid var(–border);
+padding: 24px;
+display: flex;
+justify-content: center;
+gap: 40px;
+flex-wrap: wrap;
+}
+.trust-item { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(–dark); }
+.trust-item .ti { font-size: 20px; }
+
+/* RED CALLOUT */
+.red-callout {
+border-left: 4px solid var(–red);
+padding: 20px 28px;
+margin: 0 auto;
+max-width: 780px;
+margin-top: 40px;
+margin-bottom: 0;
+}
+.red-callout p { font-size: 16px; color: var(–gray); line-height: 1.75; }
+.red-callout strong { color: var(–red); }
+
+/* STATS */
+.stats-row {
+max-width: 780px;
+margin: 40px auto;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1px;
+background: var(–border);
+border: 1px solid var(–border);
+border-radius: 12px;
+overflow: hidden;
+}
+.stat-box { background: var(–white); padding: 28px 20px; text-align: center; }
+.stat-box .num { font-family: ‘Merriweather’, serif; font-size: 36px; color: var(–gray); display: block; margin-bottom: 8px; }
+.stat-box .lbl { font-size: 13px; color: var(–gray); line-height: 1.5; }
+
+/* QUIZ */
+.quiz-section { max-width: 780px; margin: 0 auto; padding: 0 24px 80px; }
+.quiz-title { font-family: ‘Merriweather’, serif; font-size: 32px; text-align: center; margin-bottom: 8px; }
+.quiz-sub { text-align: center; color: var(–gray); font-size: 14px; margin-bottom: 36px; }
+
+/* PROGRESS */
+.progress-wrap { margin-bottom: 28px; }
+.progress-top { display: flex; justify-content: space-between; font-size: 12px; color: var(–gray); margin-bottom: 6px; }
+.progress-bar { height: 3px; background: var(–border); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(–green); border-radius: 4px; transition: width 0.5s ease; }
+
+/* QUESTION CARD */
+.question-card {
+border: 2px solid var(–green);
+border-radius: 12px;
+padding: 36px 32px;
+background: var(–white);
+animation: fadeUp 0.4s ease both;
+}
+.question-label { font-size: 11px; color: var(–green); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 16px; }
+.question-card h3 { font-family: ‘Merriweather’, serif; font-size: 22px; line-height: 1.4; margin-bottom: 8px; color: var(–dark); }
+.question-card .sub { font-size: 14px; color: var(–gray); margin-bottom: 28px; }
+
+/* OPTIONS */
+.options { display: flex; flex-direction: column; gap: 12px; }
+.option {
+border: 1.5px solid var(–border);
+border-radius: 8px;
+padding: 16px 20px;
+cursor: pointer;
+transition: all 0.2s ease;
+display: flex;
+align-items: center;
+gap: 16px;
+background: var(–white);
+}
+.option:hover { border-color: var(–green); background: var(–green-pale); }
+.option.selected { border-color: var(–green); background: var(–green-pale); }
+.option-icon { font-size: 22px; flex-shrink: 0; }
+.option-text strong { display: block; font-size: 15px; font-weight: 600; color: var(–dark); margin-bottom: 2px; }
+.option-text span { font-size: 13px; color: var(–gray); }
+
+/* CONTACT FORM */
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 12px; color: var(–gray); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.form-group input, .form-group select {
+border: 1.5px solid var(–border);
+border-radius: 8px;
+padding: 13px 16px;
+font-size: 15px;
+font-family: ‘Inter’, sans-serif;
+color: var(–dark);
+background: var(–white);
+outline: none;
+transition: border-color 0.2s;
+-webkit-appearance: none;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(–green); }
+.form-group input::placeholder { color: #c0c0c0; }
+
+.submit-btn {
+background: var(–green);
+color: var(–white);
+border: none;
+padding: 18px;
+font-size: 16px;
+font-weight: 600;
+border-radius: 8px;
+cursor: pointer;
+transition: all 0.2s ease;
+font-family: ‘Inter’, sans-serif;
+width: 100%;
+margin-top: 4px;
+}
+.submit-btn:hover { background: var(–green-light); }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.form-disclaimer { font-size: 12px; color: var(–gray); text-align: center; line-height: 1.6; }
+
+/* SUCCESS */
+.success-card {
+border: 2px solid var(–green);
+border-radius: 12px;
+padding: 48px 32px;
+text-align: center;
+display: none;
+animation: fadeUp 0.5s ease both;
+background: var(–green-pale);
+}
+.success-card.show { display: block; }
+.success-icon { font-size: 52px; margin-bottom: 16px; }
+.success-card h3 { font-family: ‘Merriweather’, serif; font-size: 26px; margin-bottom: 12px; color: var(–green); }
+.success-card p { color: var(–gray); font-size: 16px; line-height: 1.7; }
+.rate-box { background: var(–white); border: 1px solid var(–border); border-radius: 10px; padding: 24px; margin: 24px 0; }
+.rate-label { font-size: 11px; color: var(–gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.rate-amount { font-family: ‘Merriweather’, serif; font-size: 36px; color: var(–green); }
+.rate-sub { font-size: 13px; color: var(–gray); margin-top: 4px; }
+
+/* SHARE */
+.share-section { max-width: 780px; margin: 0 auto; padding: 40px 24px; text-align: center; border-top: 1px solid var(–border); }
+.share-section h3 { font-family: ‘Merriweather’, serif; font-size: 24px; margin-bottom: 8px; }
+.share-section p { color: var(–gray); font-size: 14px; margin-bottom: 24px; }
+.share-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.share-btn { padding: 10px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; border: 1.5px solid var(–border); background: var(–white); color: var(–dark); text-decoration: none; transition: all 0.2s; }
+.share-btn:hover { border-color: var(–green); background: var(–green-pale); }
+
+/* FAQ */
+.faq-section { max-width: 780px; margin: 0 auto; padding: 40px 24px; }
+.faq-section h3 { font-family: ‘Merriweather’, serif; font-size: 28px; text-align: center; margin-bottom: 32px; }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.faq-item { border-left: 3px solid var(–green); padding: 16px 20px; background: var(–light-gray); border-radius: 0 8px 8px 0; }
+.faq-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(–dark); }
+.faq-item p { font-size: 13px; color: var(–gray); line-height: 1.6; }
+
+/* FOOTER */
+.footer { text-align: center; padding: 28px 24px; font-size: 12px; color: var(–gray); line-height: 1.8; border-top: 1px solid var(–border); background: var(–light-gray); }
+
+.hidden { display: none !important; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 580px) {
+.form-row { grid-template-columns: 1fr; }
+.faq-grid { grid-template-columns: 1fr; }
+.stats-row { grid-template-columns: 1fr; }
+.question-card { padding: 24px 18px; }
+.hero { padding: 40px 20px 32px; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="top-bar"><span></span> Today Only — Free eligibility checks available right now. Don't wait.</div>
+
+<header class="header">
+<div class="logo-wrap">
+<div class="logo-icon"></div>
+<div class="logo">Shield Direct</div>
+</div>
+<div class="header-right">
+<div class="tagline">Accidental Death Specialists</div>
+<div class="tagline">No exam · No obligation</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-tag">Free 60-Second Eligibility Check</div>
+<h1>1 in 5 deaths are <em>accidental.</em><br>Is your family covered?</h1>
+<p>Car crashes. Falls. Workplace accidents. They happen without warning — and leave families with nothing. Find out in 60 seconds if you qualify for Accidental Death Protection — no exam, no agent visit required.</p>
+<button class="hero-cta" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Check My Eligibility — Free →</button>
+<ul class="checklist">
+<li>No medical exam required</li>
+<li>Coverage from $15/month</li>
+<li>Lump sum paid directly to your family</li>
+<li>No waiting period on most plans</li>
+</ul>
+</section>
+
+<div class="trust-badges">
+<div class="trust-item"><span class="ti"></span> No Medical Exam</div>
+<div class="trust-item"><span class="ti"></span> 5 Questions Only</div>
+<div class="trust-item"><span class="ti"></span> From $15/Month</div>
+<div class="trust-item"><span class="ti"></span> Instant Eligibility Result</div>
+<div class="trust-item"><span class="ti"></span> Zero Obligation</div>
+</div>
+
+<div class="red-callout" style="padding: 24px 32px; margin: 40px auto; max-width: 780px;">
+<p>Accidents are the <strong>#1 cause of death for adults under 45.</strong> Without Accidental Death Protection, your family receives nothing — no lump sum, no income replacement, no safety net. <strong style="color:var(--red)">This check takes 60 seconds and costs nothing.</strong></p>
+</div>
+
+<div class="stats-row" style="margin: 32px auto; padding: 0 24px; max-width: 780px; padding:0;">
+<div style="max-width:780px; margin: 0 24px; display:grid; grid-template-columns: repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:12px; overflow:hidden;">
+<div class="stat-box"><span class="num">200K+</span><div class="lbl">Accidental deaths in the US every year</div></div>
+<div class="stat-box"><span class="num">$15</span><div class="lbl">Starting monthly rate for qualified applicants</div></div>
+<div class="stat-box"><span class="num">Day 1</span><div class="lbl">Coverage active immediately — no waiting period</div></div>
+</div>
+</div>
+
+<!-- QUIZ -->
+
+<div class="quiz-section" id="quiz" style="margin-top:48px;">
+<div class="quiz-title">Your Free Eligibility Check</div>
+<div class="quiz-sub">5 questions · Under 60 seconds · No obligation</div>
+
+<div class="progress-wrap">
+<div class="progress-top">
+<span id="progress-label">Question 1 of 5</span>
+<span id="progress-pct">20%</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:20%"></div></div>
+</div>
+
+<!-- Q1 -->
+
+<div class="question-card" id="q1">
+<div class="question-label">Question 1 of 5</div>
+<h3>Do you currently have any Accidental Death Protection?</h3>
+<p class="sub">This helps us find the right plan for your situation.</p>
+<div class="options">
+<div class="option" onclick="selectOption('q1','No ADP coverage',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>No ADP coverage</strong><span>Starting from zero</span></div>
+</div>
+<div class="option" onclick="selectOption('q1','Some coverage but may not be enough',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>Some coverage but may not be enough</strong><span>Looking to fill the gap</span></div>
+</div>
+<div class="option" onclick="selectOption('q1','I have coverage but want to compare',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>I have coverage but want to compare</strong><span>Looking for a better rate</span></div>
+</div>
+</div>
+</div>
+
+<!-- Q2 -->
+
+<div class="question-card hidden" id="q2">
+<div class="question-label">Question 2 of 5</div>
+<h3>Who would be most affected financially if you passed away?</h3>
+<p class="sub">Helps us understand the right level of coverage.</p>
+<div class="options">
+<div class="option" onclick="selectOption('q2','My spouse or partner',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>My spouse or partner</strong></div>
+</div>
+<div class="option" onclick="selectOption('q2','My children or grandchildren',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>My children or grandchildren</strong></div>
+</div>
+<div class="option" onclick="selectOption('q2','My whole family',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>My whole family</strong></div>
+</div>
+<div class="option" onclick="selectOption('q2','I just don\'t want to burden anyone',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>I just don't want to burden anyone</strong></div>
+</div>
+</div>
+</div>
+
+<!-- Q3 -->
+
+<div class="question-card hidden" id="q3">
+<div class="question-label">Question 3 of 5</div>
+<h3>What's your age range?</h3>
+<p class="sub">Rates are locked at the time you apply — earlier means lower.</p>
+<div class="options">
+<div class="option" onclick="selectOption('q3','Under 50',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>Under 50</strong><span>Best possible rates available</span></div>
+</div>
+<div class="option" onclick="selectOption('q3','50 - 64',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>50 – 64</strong><span>Still highly competitive</span></div>
+</div>
+<div class="option" onclick="selectOption('q3','65 - 75',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>65 – 75</strong><span>Most common — great options available</span></div>
+</div>
+<div class="option" onclick="selectOption('q3','76 or older',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>76 or older</strong><span>Limited but options still exist</span></div>
+</div>
+</div>
+</div>
+
+<!-- Q4 -->
+
+<div class="question-card hidden" id="q4">
+<div class="question-label">Question 4 of 5</div>
+<h3>How much Accidental Death coverage do you think you'd need?</h3>
+<p class="sub">Most families need enough to cover income replacement and outstanding debts.</p>
+<div class="options">
+<div class="option" onclick="selectOption('q4','$50,000 - $100,000',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>$50,000 – $100,000</strong><span>Cover basic expenses</span></div>
+</div>
+<div class="option" onclick="selectOption('q4','$100,000 - $250,000',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>$100,000 – $250,000</strong><span>Income replacement + debts</span></div>
+</div>
+<div class="option" onclick="selectOption('q4','$250,000 - $500,000',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>$250,000 – $500,000</strong><span>Full family protection</span></div>
+</div>
+<div class="option" onclick="selectOption('q4','Not sure - I need guidance',this)">
+<div class="option-icon"></div>
+<div class="option-text"><strong>Not sure — I need guidance</strong></div>
+</div>
+</div>
+</div>
+
+<!-- Q5 Contact -->
+
+<div class="question-card hidden" id="q5">
+<div class="question-label">Last Step — Almost Done!</div>
+<h3>Where should we send your free quote?</h3>
+<p class="sub">A licensed specialist will reach out within 24 hours — no pressure, no obligation.</p>
+<div class="contact-form">
+<div class="form-row">
+<div class="form-group">
+<label>First Name</label>
+<input type="text" id="fname" placeholder="Jane" />
+</div>
+<div class="form-group">
+<label>Last Name</label>
+<input type="text" id="lname" placeholder="Smith" />
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="(555) 000-0000" />
+</div>
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" id="email" placeholder="jane@email.com" />
+</div>
+</div>
+<div class="form-group">
+<label>State</label>
+<select id="state">
+<option value="">Select your state…</option>
+<option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+<option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+<option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+<option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+<option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+<option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+<option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+<option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+<option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+<option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+<option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+<option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option>
+<option>Wisconsin</option><option>Wyoming</option>
+</select>
+</div>
+<button class="submit-btn" id="submit-btn" onclick="submitForm()">Get My Free Quote →</button>
+<p class="form-disclaimer">By submitting you agree to be contacted by a licensed insurance professional. No spam. No hidden fees. No obligation.</p>
+</div>
+</div>
+
+<!-- Success -->
+
+<div class="success-card" id="success">
+<div class="success-icon"></div>
+<h3>Great news — you qualify!</h3>
+<div class="rate-box">
+<div class="rate-label">Estimated Monthly Premium</div>
+<div class="rate-amount">$15 – $30</div>
+<div class="rate-sub">per month · accidental death protection</div>
+</div>
+<p>A licensed specialist will call you within 24 hours with your exact options. <strong>Rates only increase with age — locking in today saves money for life.</strong></p>
+</div>
+</div>
+
+<!-- SHARE -->
+
+<div class="share-section">
+<h3>Know someone who needs to see this?</h3>
+<p>Accidents don't give warning. Sharing this takes 5 seconds and could protect someone's entire family.</p>
+<div class="share-btns">
+<a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https://charming-truffle-1ffb20.netlify.app/" target="_blank"> Facebook</a>
+<a class="share-btn" href="https://wa.me/?text=Free+60-second+accidental+death+coverage+check:+https://charming-truffle-1ffb20.netlify.app/" target="_blank"> WhatsApp</a>
+<a class="share-btn" href="sms:?body=Check+this+out+—+free+accidental+death+coverage+check:+https://charming-truffle-1ffb20.netlify.app/"> Text</a>
+<button class="share-btn" onclick="navigator.clipboard.writeText('https://charming-truffle-1ffb20.netlify.app/');this.textContent='✓ Copied!'"> Copy Link</button>
+</div>
+</div>
+
+<!-- FAQ -->
+
+<div class="faq-section">
+<h3>Common Questions</h3>
+<div class="faq-grid">
+<div class="faq-item"><h4>"Do I need a medical exam?"</h4><p>No. Approval is based on a few simple health questions — no blood work, no doctor visits.</p></div>
+<div class="faq-item"><h4>"What if I have health issues?"</h4><p>Diabetes, high blood pressure, and many other conditions do not automatically disqualify you.</p></div>
+<div class="faq-item"><h4>"Will my rate go up later?"</h4><p>No. Once locked in, your rate is fixed for life. Waiting only means paying more.</p></div>
+<div class="faq-item"><h4>"Is this a sales pitch?"</h4><p>This is a free eligibility check. A licensed specialist reviews your answers — no pressure, no fees.</p></div>
+<div class="faq-item"><h4>"How fast does coverage start?"</h4><p>Many plans offer day-one coverage upon approval. Some have a brief waiting period for pre-existing conditions.</p></div>
+<div class="faq-item"><h4>"My family thinks I don't need it."</h4><p>A $12,000+ bill due in 30 days changes minds fast. This is for them, not for you.</p></div>
+</div>
+</div>
+
+<div class="footer">
+Operated by an independent licensed insurance professional. Not affiliated with any government program.<br>
+Accidental Death Protection policies underwritten by licensed carriers. Coverage and availability vary by state.
+</div>
+
+<script>
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyEd0RVpDr31RveI6TGobCn0cxHEf7j0KXGJ73TNwNA60bMmOeuUBib_Ek4rShjbTI/exec";
+const answers = { coverage: '', whoAffected: '', ageRange: '', coverageAmount: '' };
+const questionOrder = ['q1','q2','q3','q4','q5'];
+const answerKeys = ['coverage','whoAffected','ageRange','coverageAmount'];
+
+function selectOption(qId, value, el) {
+el.closest('.options').querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+el.classList.add('selected');
+const idx = questionOrder.indexOf(qId);
+if (idx < answerKeys.length) answers[answerKeys[idx]] = value;
+setTimeout(() => {
+document.getElementById(qId).classList.add('hidden');
+const next = questionOrder[idx + 1];
+if (next) {
+document.getElementById(next).classList.remove('hidden');
+updateProgress(idx + 2);
+}
+}, 350);
+}
+
+function updateProgress(step) {
+const pct = Math.round((step / 5) * 100);
+document.getElementById('progress-fill').style.width = pct + '%';
+document.getElementById('progress-label').textContent = step < 6 ? 'Question ' + step + ' of 5' : 'Almost done!';
+document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+async function submitForm() {
+const fname = document.getElementById('fname').value.trim();
+const lname = document.getElementById('lname').value.trim();
+const phone = document.getElementById('phone').value.trim();
+const email = document.getElementById('email').value.trim();
+const state = document.getElementById('state').value;
+if (!fname || !phone || !email || !state) {
+alert('Please fill in all fields before submitting.');
+return;
+}
+const btn = document.getElementById('submit-btn');
+btn.disabled = true;
+btn.textContent = 'Submitting…';
+try {
+await fetch(SHEET_URL, {
+method: 'POST',
+mode: 'no-cors',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+name: fname + ' ' + lname,
+phone, email, state,
+coverage: answers.coverage,
+whoAffected: answers.whoAffected,
+ageRange: answers.ageRange,
+coverageAmount: answers.coverageAmount
+})
+});
+} catch(err) { console.log(err); }
+document.getElementById('q5').classList.add('hidden');
+document.getElementById('success').classList.add('show');
+document.getElementById('progress-fill').style.width = '100%';
+document.getElementById('progress-label').textContent = '✓ Complete';
+document.getElementById('progress-pct').textContent = '100%';
+}
+</script>
+
+</body>
+</html>
+
